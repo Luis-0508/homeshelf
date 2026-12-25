@@ -48,8 +48,13 @@ tizen run -p HmShlf0001.HomeShelf -s <tv-ip>:26101
 
 Check on the TV: clock, four tiles (YouTube, Joyn, Netflix, Disney+), arrow
 keys move focus, OK starts the app, the colour keys start the four apps
-directly, Back closes HomeShelf. Adapt `PINNED` in `app/index.html` to your
+directly, the gear or Down opens the settings, Back closes them and, on the
+home screen, HomeShelf. Adapt `PINNED` in `app/index.html` to your
 apps; list the IDs with `sdb shell 0 applist`.
+
+The TV's YouTube app reports a generic Tizen logo as its icon. To use your own
+tile art in the glass theme, put it at `app/assets/apps/youtube.svg` before
+packaging; the file is ignored by git.
 
 ## 6. Debug on the device
 

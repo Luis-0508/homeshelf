@@ -4,15 +4,18 @@ Narrative snapshot of where HomeShelf stands. **The repository is
 authoritative:** if git, the code or GitHub issues disagree with this
 file, trust them and correct this file.
 
-- Last updated: 2026-10-26
-- Verified against: `main` at `804e03a`
+- Last updated: 2026-12-25
+- Verified against: `main` at `37a0b4a` plus the 0.3.0 import
 
 ## What exists
 
-- Tizen 4.0 web app (`app/`, version 0.2.4), verified on a UE43NU7099:
+- Tizen 4.0 web app (`app/`, version 0.3.0) for a UE43NU7099:
   four pinned apps by Tizen ID, ~0.3 s start, OK on keyup after a seen
   keydown, focus restored after every cold start, colour-key direct launch,
   Back exits.
+- Glass theme (default) and the frozen legacy theme, five wallpapers plus an
+  automatic mode, settings sheet, reduced effects.
+- Offline regression suite (`tools/test_homeshelf.py`), run locally.
 - Live TV/HDMI view and input tiles in the code but off (`SHOW_INPUTS = false`).
 - Smart Hub Preview `PAYLOAD` handling (pinned IDs only); the preview itself
   never appeared on the reference TV, so no `use.preview` metadata is set.
@@ -28,7 +31,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for how it fits together and
 
 ## Active work
 
-- None. The initial import (#1) is merged and the repository is public.
+- None.
 
 ## Blockers
 
@@ -36,16 +39,15 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for how it fits together and
 
 ## Next priorities
 
-1. No issues planned yet. Candidate work, once the maintainer plans it:
-   record the result of the *Autorun Last App* test from
-   `HOME_REPLACEMENT.md`; optionally a photo of the real TV screen.
+1. No issues planned yet. Candidate work, once the maintainer plans it: a full
+   on-device check of both 0.3.0 themes and a photo of the real TV screen.
 
 ## Known limitations
 
 - Only one TV model verified; package ID `HmShlf0001` and `PINNED` are tuned
   to it.
-- No automated behaviour tests: CI checks syntax and builds the preview;
-  behaviour is verified on the device. Screenshots are browser renders, not
-  TV captures (no app icons, different font).
+- CI checks syntax and builds the preview; the regression suite needs Edge and
+  runs locally. TV behaviour is verified on the device. Screenshots are browser renders, not
+  TV captures (no app icons).
 - Replacing the Home button is not possible with documented means on Tizen 4.0
   (see `HOME_REPLACEMENT.md`).

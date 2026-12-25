@@ -12,7 +12,7 @@ documentation only.
 | Model / group | UE43NU7099, `18_KANTSU_UHD_BASIC` (REST `:8001/api/v2/`) |
 | Platform build | `TIZEN-4.0-TRUNK2018-KantSU-HOTFIX-RELEASE_20260402.1` (`systeminfo` BUILD) |
 | CPU | SDP1404, ARMv7 32-bit; native and web API version 3.0 |
-| Web engine | UA `Tizen 4.0 … TV Safari/537.36` (Chromium M56 per Samsung): ES5 and plain CSS only |
+| Web engine | UA `Tizen 4.0 … TV Safari/537.36` (Chromium M56 per Samsung): ES5 and plain CSS only. `url()` inside a CSS custom property resolves to `url("")`; set it from script as an absolute URL |
 | SDB | sdbd 2.2.31, plugin `3.4.1_TV_REL`; `sdbd_rootperm`, `rootonoff_support`, `intershell_support`, `appcmd_support` all disabled |
 | SDB shell | only `0 applist`, `0 debug <appId>`, `0 kill <pkgId>`; anything else (`0 help`, `id`, `ls`, `vconftool get`) returns `closed` |
 
@@ -55,6 +55,7 @@ under Settings › Support › About This TV.
 | Web service app | measured: `feature/web.service = false`; Samsung's Smart Hub Preview Q&A says to check this capability before starting a service |
 | `webapis.preview` (Personal Preview) | measured: absent |
 | Public Preview (`use.preview` + JSON URL) | measured: installed metadata is correct and the TV can reach the host, yet Smart Hub never requested the JSON — not after adding the app to the Home bar, not after a cold boot. Cause unknown (store-only, or fetched through Samsung's servers) |
+| *Autorun Last App* | measured 2026-12-10: with the setting on and HomeShelf open, HomeShelf did **not** start after power off/on. `prelaunch.support` metadata made no difference |
 | `webapis.productinfo`, `webapis.network` | measured: `SecurityError` without their privileges; `webapis.js` must be loaded from `$WEBAPIS/webapis/webapis.js` |
 
 ## Consequences for a launcher
