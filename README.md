@@ -43,6 +43,10 @@ on this TV, so the focused tile is stored and restored on every cold start.
 **Colour-key direct launch.** Red, green, yellow and blue start the first four
 pinned apps without moving focus.
 
+**Two themes.** *Glas* (default) shows a glass dock over an alpine lake in five
+lights, optionally following the time of day. *Klassisch* keeps the plain look
+of 0.2.4. Settings open with the gear or Down.
+
 **On-device tooling.** [`tools/tv_inspect.py`](tools/tv_inspect.py) evaluates
 JavaScript inside the running app over the DevTools protocol;
 [`tools/tv_control.py`](tools/tv_control.py) sends remote keys and queries apps
@@ -53,18 +57,18 @@ finds the TV read-only.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/home.png" alt="Start screen with the first tile focused"></td>
     <td width="50%"><img src="docs/images/focus-netflix.png" alt="Start screen with the Netflix tile focused"></td>
+    <td width="50%"><img src="docs/images/settings.png" alt="Settings sheet with theme, wallpaper and effects"></td>
   </tr>
   <tr>
-    <td><b>Start.</b> Clock, date, the pinned apps and the colour-key legend. The first tile has focus on a fresh install.</td>
     <td><b>Coming back.</b> HomeShelf restarts after every app and restores the tile you used last, here Netflix.</td>
+    <td><b>Settings.</b> Theme, wallpaper and effects apply immediately and are stored on the TV.</td>
   </tr>
 </table>
 
-Both images are browser renders of `app/index.html` at 1920×1080 with the Tizen
+The images are browser renders of `app/index.html` at 1920×1080 with the Tizen
 APIs simulated, because the TV's DevTools endpoint cannot capture the page. On
-the TV the tiles show each app's own icon and the font is Samsung's system font.
+the TV the tiles show each app's own icon.
 
 ## Quick start
 
@@ -92,16 +96,21 @@ Without a TV, `node scripts/preview/build.mjs` writes `dist/preview/index.html`:
 the app with simulated Tizen APIs, to open in a desktop browser at 1920×1080
 (arrow keys and Enter work; launches are logged to the console).
 
+`python -I tools/test_homeshelf.py` runs the behaviour, contrast and
+legacy-theme regression suite in headless Edge
+(`pip install -r tools/requirements-dev.txt` first).
+
 ## Architecture
 
 ```text
-app/     Tizen web app (config.xml, index.html, icon.png)
+app/     Tizen web app (config.xml, index.html, icon.png, assets/)
 tools/   Python helpers for SDB/DevTools inspection and remote control
 scripts/ CI syntax check and the browser preview with simulated Tizen APIs
 docs/    Platform measurements, Home-replacement study, install guide
 ```
 
-Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Design:
+[DESIGN.md](DESIGN.md), [PRODUCT.md](PRODUCT.md), [docs/ASSETS.md](docs/ASSETS.md).
 
 ## Project status
 
@@ -124,6 +133,11 @@ Please do not report security-sensitive issues publicly. See [SECURITY.md](SECUR
 ## License
 
 [GNU Affero General Public License v3.0](LICENSE).
+
+Bundled third-party material (Inter fonts, a Lucide-derived icon) is listed in
+[app/assets/third-party-notices.txt](app/assets/third-party-notices.txt).
+
+Ein Projekt von OpenLuis.
 
 Samsung, Tizen and the app names shown in HomeShelf are trademarks of their
 respective owners. This project is not affiliated with Samsung.

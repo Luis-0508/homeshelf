@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>HomeShelf</title>
-<style>
+<style id="legacy-css">
   /* Plain CSS only: the 2018 web engine is Chromium M56. */
   /* The TV picture (tizen.tvwindow) is drawn behind the page, so the page is
      transparent and #live paints the dark background around itself with a
@@ -36,6 +36,136 @@
   #keys i { display: inline-block; width: 22px; height: 22px; border-radius: 50%;
     margin: 0 10px 0 36px; vertical-align: -3px; }
 </style>
+<style id="glass-css">
+#wall, #wall2, #dock, #orb, #tip, #sheet, #veil { display: none; }
+@font-face { font-family: "HS Inter Display"; src: url(assets/fonts/inter-display-light-digits.woff2) format("woff2"); font-weight: 300; }
+@font-face { font-family: "HS Inter"; src: url(assets/fonts/inter-medium-latin.woff2) format("woff2"); font-weight: 500; }
+html[data-wall="dusk"] { --accent: #a9b8ff; --tint: rgba(14,16,40,.34); --base: #525695; --scrim: .24; --frost: url(assets/wallpapers/wp-dusk-blur.jpg); --scene: url(assets/wallpapers/wp-dusk.jpg); }
+html[data-wall="dawn"] { --accent: #ffc2a8; --tint: rgba(28,24,48,.36); --base: #464a7a; --scrim: .30; --frost: url(assets/wallpapers/wp-dawn-blur.jpg); --scene: url(assets/wallpapers/wp-dawn.jpg); }
+html[data-wall="day"] { --accent: #a8e6ff; --tint: rgba(10,26,46,.50); --base: #266b9e; --scrim: .42; --frost: url(assets/wallpapers/wp-day-blur.jpg); --scene: url(assets/wallpapers/wp-day.jpg); }
+html[data-wall="golden"] { --accent: #ffc46b; --tint: rgba(36,20,12,.42); --base: #67433e; --scrim: .32; --frost: url(assets/wallpapers/wp-golden-blur.jpg); --scene: url(assets/wallpapers/wp-golden.jpg); }
+html[data-wall="night"] { --accent: #7cf2c8; --tint: rgba(6,10,22,.28); --base: #062441; --scrim: .16; --frost: url(assets/wallpapers/wp-night-blur.jpg); --scene: url(assets/wallpapers/wp-night.jpg); }
+
+html[data-theme="glass"] { --frost-w: 1968px; --frost-h: 1107px; }
+html[data-theme="glass"][data-fx="reduced"] { --frost-w: 1920px; --frost-h: 1080px; }
+html[data-theme="glass"], html[data-theme="glass"] body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--base); color: #fff; font: 500 26px/34px "HS Inter", SamsungOne, Arial, sans-serif; }
+html[data-theme="glass"] #wall, html[data-theme="glass"] #wall2 { display: block; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: var(--scene) center/1920px 1080px no-repeat; transform: scale(1.025); pointer-events: none; }
+html[data-theme="glass"] #wall { z-index: 0; will-change: transform; transition: transform 900ms cubic-bezier(.22,1,.36,1); }
+html[data-theme="glass"] #wall2 { z-index: 1; opacity: 0; transition: opacity 1200ms cubic-bezier(.65,0,.35,1); }
+html[data-theme="glass"] #top { position: absolute; left: 0; top: 0; width: 1100px; height: 460px; z-index: 2; background: radial-gradient(ellipse at 0% 0%, rgba(0,0,0,var(--scrim)), transparent 75%); text-shadow: 0 2px 16px rgba(0,0,0,.22); }
+html[data-theme="glass"] #clock { position: absolute; left: 120px; top: 80px; font: 300 160px/160px "HS Inter Display", SamsungOne, Arial, sans-serif; letter-spacing: -.02em; font-feature-settings: "tnum"; }
+html[data-theme="glass"] #date { position: absolute; left: 120px; top: 248px; font-size: 36px; line-height: 44px; color: rgba(255,255,255,.80); }
+html[data-theme="glass"] #grid, html[data-theme="glass"] #keys, html[data-theme="glass"] #live, html[data-theme="glass"] #liveLabel { display: none; }
+html[data-theme="glass"] .glass { position: absolute; overflow: hidden; background-color: var(--base); background-image: linear-gradient(180deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.04) 45%,rgba(255,255,255,.03) 100%), radial-gradient(ellipse 60% 80% at 0% 0%,rgba(255,255,255,.10),rgba(255,255,255,0) 70%), linear-gradient(var(--tint),var(--tint)), var(--frost); background-repeat: no-repeat; background-size: auto,auto,auto,var(--frost-w) var(--frost-h); background-position: 0 0,0 0,0 0,var(--gx) var(--gy); box-shadow: inset 0 1px 0 rgba(255,255,255,.50),0 18px 44px rgba(4,8,20,.34),0 2px 6px rgba(4,8,20,.20); text-shadow: 0 1px 2px rgba(0,0,0,.30); }
+html[data-theme="glass"] .glass:before, html[data-theme="glass"] .rim { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: inherit; border: 2px solid; border-color: rgba(255,255,255,.55) rgba(255,255,255,.10) rgba(255,255,255,.06) rgba(255,255,255,.30); pointer-events: none; }
+html[data-theme="glass"] #dock { display: block; left: 258px; top: 668px; width: 1248px; height: 316px; border-radius: 56px; z-index: 3; overflow: visible; }
+html[data-theme="glass"] .clip { position: absolute; left: 0; top: -48px; width: 100%; height: 364px; overflow: hidden; border-radius: 0 0 56px 56px; }
+html[data-theme="glass"] .strip { position: absolute; left: 36px; top: 74px; width: 10000px; }
+html[data-theme="glass"] .tile { position: absolute; top: 0; width: 264px; height: 280px; cursor: pointer; }
+html[data-theme="glass"] .icon { position: relative; width: 264px; height: 218px; border-radius: 34px; overflow: hidden; box-shadow: 0 8px 20px rgba(4,8,20,.30); transition: transform 260ms cubic-bezier(.22,1,.36,1); will-change: transform; background: var(--tint); }
+html[data-theme="glass"] .icon img { width: 264px; height: 218px; object-fit: cover; }
+html[data-theme="glass"] .icon b { display: block; padding-top: 80px; text-align: center; font-size: 44px; }
+html[data-theme="glass"] .rim { opacity: 0; transition: opacity 200ms cubic-bezier(.22,1,.36,1); }
+html[data-theme="glass"] .pool { position: absolute; left: -38px; top: 158px; width: 340px; height: 120px; opacity: 0; background: radial-gradient(closest-side,var(--accent) 0%,transparent 100%); transition: opacity 200ms cubic-bezier(.22,1,.36,1); pointer-events: none; }
+html[data-theme="glass"] .focus > .pool { opacity: .55; }
+html[data-theme="glass"] .focus .icon { transform: translateY(-24px) scale(1.08); }
+html[data-theme="glass"] .focus .rim { opacity: 1; }
+html[data-theme="glass"] .pressed .icon { transform: translateY(-18px) scale(1.03); transition-duration: 90ms; }
+html[data-theme="glass"] .name { position: absolute; left: -12px; top: 232px; width: 288px; text-align: center; font-size: 28px; line-height: 36px; color: rgba(255,255,255,.8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html[data-theme="glass"] .focus .name { color: #fff; }
+html[data-theme="glass"] .name.failed { color: #ffb4a8; }
+html[data-theme="glass"] .tile[data-failed] > .pool { opacity: 0; }
+html[data-theme="glass"] .pip { display: inline-block; width: 16px; height: 16px; margin-right: 12px; border-radius: 50%; }
+html[data-theme="glass"] .sheen { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: linear-gradient(110deg,transparent 25%,rgba(255,255,255,.22) 50%,transparent 75%); transform: translateX(-120%); pointer-events: none; }
+html[data-theme="glass"] .sweep { animation: hs-sheen 720ms cubic-bezier(.65,0,.35,1) 60ms; }
+@keyframes hs-sheen { from { transform: translateX(-120%); } to { transform: translateX(120%); } }
+html[data-theme="glass"] #orb { display: block; left: 1534px; top: 762px; width: 128px; height: 128px; padding: 0; border: 0; border-radius: 999px; z-index: 3; color: rgba(255,255,255,.9); transition: transform 260ms cubic-bezier(.22,1,.36,1); cursor: pointer; outline: none; }
+html[data-theme="glass"] #orb svg { position: relative; width: 52px; height: 52px; vertical-align: middle; }
+html[data-theme="glass"] #orb .pool { left: -106px; top: 44px; }
+html[data-theme="glass"] #orb.focus { transform: scale(1.10); }
+html[data-theme="glass"] #tip { display: block; left: 1466px; top: 682px; padding: 15px 24px; border-radius: 999px; z-index: 3; opacity: 0; transition: opacity 200ms cubic-bezier(.22,1,.36,1); }
+html[data-theme="glass"] #tip.visible { opacity: 1; }
+html[data-theme="glass"] #msg { position: absolute; right: 120px; top: 96px; padding: 15px 28px; max-width: 824px; border-radius: 999px; z-index: 3; color: rgba(255,255,255,.8); }
+html[data-theme="glass"] #msg:empty { display: none; }
+html[data-theme="glass"] #top, html[data-theme="glass"] #msg, html[data-theme="glass"] #dock, html[data-theme="glass"] #orb { transition: opacity 320ms cubic-bezier(.22,1,.36,1),transform 260ms cubic-bezier(.22,1,.36,1); }
+html[data-theme="glass"] body.settings #top, html[data-theme="glass"] body.settings #msg, html[data-theme="glass"] body.settings #dock, html[data-theme="glass"] body.settings #orb { opacity: .25; pointer-events: none; }
+html[data-theme="glass"] body.settings #tip { opacity: 0; }
+html[data-theme="glass"] #sheet, html[data-theme="legacy"] #sheet { position: absolute; left: 320px; top: 148px; width: 1280px; height: 784px; box-sizing: border-box; padding: 56px; z-index: 6; border-radius: 48px; color: #fff; font: 500 26px/34px "HS Inter",SamsungOne,Arial,sans-serif; opacity: 0; transform: translateY(24px) scale(.98); transition: opacity 200ms cubic-bezier(.64,0,.78,0),transform 200ms cubic-bezier(.64,0,.78,0); }
+html[data-theme="glass"] #sheet.open, html[data-theme="legacy"] #sheet.open { opacity: 1; transform: translateY(0) scale(1); transition-duration: 320ms; transition-timing-function: cubic-bezier(.22,1,.36,1); }
+html[data-theme="glass"] #sheet h1, html[data-theme="legacy"] #sheet h1 { margin: 0; font-size: 44px; line-height: 52px; letter-spacing: -.01em; font-weight: 500; }
+html[data-theme="glass"] .close-hint, html[data-theme="legacy"] .close-hint { position: absolute; right: 56px; top: 66px; color: rgba(255,255,255,.7); }
+html[data-theme="glass"] .setting-row, html[data-theme="legacy"] .setting-row { position: absolute; left: 56px; right: 56px; }
+html[data-theme="glass"] .row-title, html[data-theme="legacy"] .row-title { font-size: 28px; line-height: 36px; margin-bottom: 16px; color: rgba(255,255,255,.8); }
+html[data-theme="glass"] .theme-row, html[data-theme="legacy"] .theme-row { top: 144px; }
+html[data-theme="glass"] .wall-row, html[data-theme="legacy"] .wall-row { top: 316px; }
+html[data-theme="glass"] .fx-row, html[data-theme="legacy"] .fx-row { top: 562px; }
+html[data-theme="glass"] .track, html[data-theme="legacy"] .track { display: inline-block; padding: 6px; border-radius: 999px; background: rgba(255,255,255,.10); box-shadow: inset 0 1px 0 rgba(255,255,255,.5); }
+html[data-theme="glass"] #sheet button, html[data-theme="legacy"] #sheet button { font: inherit; color: rgba(255,255,255,.8); border: 0; cursor: pointer; outline: none; }
+html[data-theme="glass"] .segment, html[data-theme="legacy"] .segment { position: relative; height: 60px; padding: 0 40px; border-radius: 999px; background: transparent; font-size: 28px !important; transition: transform 260ms cubic-bezier(.22,1,.36,1); }
+html[data-theme="glass"] #sheet .selected, html[data-theme="legacy"] #sheet .selected { color: #10142a; background: rgba(255,255,255,.92); text-shadow: none; }
+html[data-theme="glass"] .segment.focus { background: rgba(255,255,255,.22); transform: scale(1.06); }
+html[data-theme="glass"] .segment.focus:after { content: ""; position: absolute; left: 0; bottom: -16px; width: 100%; height: 30px; background: radial-gradient(closest-side,var(--accent),transparent); opacity: .55; }
+html[data-theme="glass"] .helper, html[data-theme="legacy"] .helper { display: inline-block; vertical-align: middle; margin-left: 32px; width: 650px; color: rgba(255,255,255,.7); }
+html[data-theme="glass"] .thumb, html[data-theme="legacy"] .thumb { position: relative; display: inline-block; vertical-align: top; width: 176px; margin-right: 22px; padding: 0; background: transparent; }
+html[data-theme="glass"] .thumb:last-child, html[data-theme="legacy"] .thumb:last-child { margin-right: 0; }
+html[data-theme="glass"] .thumb-face, html[data-theme="legacy"] .thumb-face { position: relative; display: block; width: 176px; height: 99px; border-radius: 20px; transition: transform 260ms cubic-bezier(.22,1,.36,1); background: var(--base); }
+html[data-theme="glass"] .thumb img, html[data-theme="legacy"] .thumb img { width: 176px; height: 99px; border-radius: 20px; }
+html[data-theme="glass"] .thumb-name, html[data-theme="legacy"] .thumb-name { display: block; margin-top: 16px; line-height: 34px; font-size: 26px; }
+html[data-theme="glass"] #sheet .thumb.selected, html[data-theme="legacy"] #sheet .thumb.selected { background: transparent; color: #fff; }
+html[data-theme="glass"] .thumb.focus .thumb-face { transform: translateY(-8px) scale(1.10); }
+html[data-theme="glass"] .thumb.focus .thumb-face:after { content: ""; position: absolute; left: -20px; bottom: -20px; width: 216px; height: 40px; background: radial-gradient(closest-side,var(--accent),transparent); opacity: .55; }
+html[data-theme="glass"] .check, html[data-theme="legacy"] .check { display: none; position: absolute; right: -8px; top: -8px; width: 36px; height: 36px; border-radius: 50%; background: #fff; color: #10142a; }
+html[data-theme="glass"] .selected .check, html[data-theme="legacy"] .selected .check { display: block; }
+html[data-theme="glass"] .check svg, html[data-theme="legacy"] .check svg { width: 28px; height: 28px; margin: 4px; }
+html[data-theme="glass"] .disabled, html[data-theme="legacy"] .disabled { opacity: .45; }
+html[data-theme="glass"] #sheet footer, html[data-theme="legacy"] #sheet footer { position: absolute; left: 56px; bottom: 24px; height: 40px; color: rgba(255,255,255,.7); }
+html[data-theme="glass"] #sheet footer img, html[data-theme="legacy"] #sheet footer img { width: 40px; height: 40px; margin-right: 16px; vertical-align: middle; }
+html[data-theme="legacy"] #sheet { background: #1c1d24; border-radius: 18px; color: #f2f2f5; }
+html[data-theme="legacy"] #sheet .focus { transform: scale(1.08); box-shadow: 0 0 0 5px #fff; }
+html[data-theme="legacy"] #veil { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; background: rgba(0,0,0,.6); z-index: 5; }
+html[data-theme="glass"][data-fx="reduced"] #wall, html[data-theme="glass"][data-fx="reduced"] #wall2 { transform: none !important; }
+html[data-theme="glass"][data-fx="reduced"] .sheen { display: none; }
+html[data-theme="glass"][data-fx="reduced"] *, html[data-theme="glass"][data-fx="reduced"] *:before, html[data-theme="glass"][data-fx="reduced"] *:after { transition-property: transform, opacity !important; transition-duration: 120ms !important; animation-duration: 120ms !important; }
+html[data-theme="glass"] .close-hint, html[data-theme="glass"] .helper, html[data-theme="glass"] #msg { color: #fff; }
+</style>
+<script>
+(function () {
+  var root = document.documentElement;
+  function read(key, values, fallback) {
+    var value;
+    try { value = localStorage.getItem("homeshelf." + key); } catch (e) {}
+    return values.indexOf(value) >= 0 ? value : fallback;
+  }
+  function automatic(now) {
+    var y = now.getFullYear();
+    var doy = Math.floor((Date.UTC(y, now.getMonth(), now.getDate()) - Date.UTC(y, 0, 0)) / 86400000);
+    var length = 12 + 4.1 * Math.cos(2 * Math.PI * (doy - 172) / 365);
+    var noon = 12.5 + (new Date(y, 0, 1).getTimezoneOffset() > now.getTimezoneOffset() ? 1 : 0);
+    var rise = noon - length / 2, set = noon + length / 2;
+    var hour = now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600;
+    return hour < rise - 1 ? "night" : hour < rise + 1.5 ? "dawn" : hour < set - 2 ? "day" : hour < set + .25 ? "golden" : hour < set + 1.5 ? "dusk" : "night";
+  }
+  window.homeshelfPreferences = {
+    theme: read("theme", ["glass", "legacy"], "glass"),
+    wallpaper: read("wallpaper", ["dusk", "dawn", "day", "golden", "night", "auto"], "dusk"),
+    effects: read("effects", ["full", "reduced"], "full"), automatic: automatic
+  };
+  var prefs = window.homeshelfPreferences;
+  root.setAttribute("data-theme", prefs.theme);
+  root.setAttribute("data-wall", prefs.wallpaper === "auto" ? automatic(new Date()) : prefs.wallpaper);
+  // The TV engine (M56) turns url() inside CSS custom properties into url(""),
+  // so --scene and --frost are set from script as absolute URLs.
+  function wallVars(id) {
+    function abs(path) { return 'url("' + new URL(path, document.baseURI || location.href).href + '")'; }
+    root.style.setProperty("--scene", abs("assets/wallpapers/wp-" + id + ".jpg"));
+    root.style.setProperty("--frost", abs("assets/wallpapers/wp-" + id + "-blur.jpg"));
+  }
+  window.homeshelfWallVars = wallVars;
+  wallVars(root.getAttribute("data-wall"));
+  root.setAttribute("data-fx", prefs.effects);
+  document.getElementById("legacy-css").sheet.disabled = prefs.theme === "glass";
+})();
+</script>
 </head>
 <body>
 <div id="top"><div id="clock"></div><div id="date"></div></div>
@@ -43,9 +173,37 @@
 <div id="grid"></div>
 <div id="msg"></div>
 <div id="keys"></div>
+
+<div id="wall"></div><div id="wall2"></div>
+<div id="dock" class="glass"><div class="clip"><div class="strip"></div></div></div>
+<button id="orb" class="glass" type="button" tabindex="-1" aria-label="Einstellungen"><span class="pool"></span><span class="rim"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.385" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 1.72l-.12.87a2 2 0 0 1-1.18 1.52l-.27.12a2 2 0 0 1-1.9-.18l-.7-.54a2 2 0 0 0-2.66.54l-.22.38a2 2 0 0 0 .45 2.64l.7.54a2 2 0 0 1 .72 1.76v.3a2 2 0 0 1-.72 1.76l-.7.54a2 2 0 0 0-.45 2.64l.22.38a2 2 0 0 0 2.66.54l.7-.54a2 2 0 0 1 1.9-.18l.27.12a2 2 0 0 1 1.18 1.52l.12.87a2 2 0 0 0 2 1.72h.44a2 2 0 0 0 2-1.72l.12-.87a2 2 0 0 1 1.18-1.52l.27-.12a2 2 0 0 1 1.9.18l.7.54a2 2 0 0 0 2.66-.54l.22-.38a2 2 0 0 0-.45-2.64l-.7-.54a2 2 0 0 1-.72-1.76v-.3a2 2 0 0 1 .72-1.76l.7-.54a2 2 0 0 0 .45-2.64l-.22-.38a2 2 0 0 0-2.66-.54l-.7.54a2 2 0 0 1-1.9.18l-.27-.12a2 2 0 0 1-1.18-1.52l-.12-.87a2 2 0 0 0-2-1.72Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+<div id="tip" class="glass">Einstellungen</div>
+<div id="veil"></div>
+<section id="sheet" class="glass" role="dialog" aria-modal="true" aria-labelledby="settings-title" aria-hidden="true">
+  <h1 id="settings-title">Einstellungen</h1><span class="close-hint">Zurück schließt</span>
+  <div class="setting-row theme-row"><div class="row-title">Darstellung</div><div class="track" data-row="0"></div><span class="helper">In „Klassisch“ öffnet Pfeil nach unten die Einstellungen.</span></div>
+  <div class="setting-row wall-row"><div class="row-title">Hintergrund</div><div data-row="1"></div></div>
+  <div class="setting-row fx-row"><div class="row-title">Effekte</div><div class="track" data-row="2"></div><span class="helper">Reduziert schaltet Parallaxe und Lichtreflexe ab.</span></div>
+  <footer><img src="assets/brand/openluis-mark-80.png" alt="OpenLuis">HomeShelf 0.3.0 · Ein Projekt von OpenLuis</footer>
+</section>
 <script>
 (function () {
   "use strict";
+  // The TV's built-in YouTube app reports the generic Tizen logo as its icon;
+  // the glass theme prefers a local file for it. That file is not part of the
+  // repository (third-party logo); without it the tile uses the TV's icon.
+  var ICON_OVERRIDES = { "9Ur5IzDKqV.TizenYouTube": "assets/apps/youtube.svg" };
+  function setIcon(image, app) {
+    var own = ICON_OVERRIDES[app.id];
+    if (own) {
+      image.onerror = function () {
+        image.onerror = null;
+        if (app.iconPath) image.src = app.iconPath;
+        else if (image.parentNode) image.parentNode.removeChild(image);
+      };
+    }
+    image.src = own || app.iconPath;
+  }
   // Pinned order by Tizen app ID. Not by name: on this TV several entries share
   // a name ("Netflix" x3, "Apple TV" x2, "YouTube" and the internal Cobalt
   // "Youtube"), and getAppsInfo() names differ from the Smart Hub names.
@@ -107,6 +265,7 @@
 
   function tick() {
     var d = new Date();
+    updateAutomatic(d);
     function p(n) { return (n < 10 ? "0" : "") + n; }
     document.getElementById("clock").textContent = p(d.getHours()) + ":" + p(d.getMinutes());
     document.getElementById("date").textContent = d.toLocaleDateString("de-DE",
@@ -118,7 +277,7 @@
   }
 
   // Apps first, then one tile per connected input (TV, HDMI …).
-  function render() {
+  function renderLegacy() {
     var grid = document.getElementById("grid");
     grid.innerHTML = "";
     var items = apps.concat(sources.map(function (s) {
@@ -150,7 +309,7 @@
     setFocus(idx < 0 ? 0 : idx);
   }
 
-  function setFocus(i) {
+  function setLegacyFocus(i) {
     if (!tiles.length) return;
     focus = Math.max(0, Math.min(tiles.length - 1, i));
     tiles.forEach(function (t, n) {
@@ -160,6 +319,7 @@
   }
 
   function launch() {
+    if (prefs.theme === "glass" && focus === tiles.length) { openSettings(); return; }
     var t = tiles[focus];
     if (!t) return;
     if (t.source) watch(t.source);
@@ -246,11 +406,22 @@
     tizen.application.launch(id, null, function (e) {
       note("launch failed " + id + ": " + e.message);
       document.getElementById("msg").textContent = "Start fehlgeschlagen: " + e.message;
+      syncGlass();
+      if (prefs.theme === "glass") tiles.forEach(function (tile) {
+        if (tile.appId !== id) return;
+        var label = tile.querySelector(".name");
+        if (!label.originalHTML) label.originalHTML = label.innerHTML;
+        tile.setAttribute("data-failed", "true");
+        label.className = "name failed";
+        label.textContent = "Start fehlgeschlagen";
+        clearTimeout(tile.failureTimer);
+        tile.failureTimer = setTimeout(function () { label.className = "name"; label.innerHTML = label.originalHTML; tile.removeAttribute("data-failed"); }, 5000);
+      });
     });
   }
 
   // A Smart Hub Preview tile click arrives as app control data "PAYLOAD":
-  // '{"values":"<action_data>"}', with action_data '{"appId":"..."}' from the
+  // '{"values":"<action_data>"}', with action_data '{"appId":"..."}' from
   // preview JSON (see docs/PLATFORM.md). That JSON comes over the network, so
   // only pinned IDs are accepted.
   function previewTarget() {
@@ -318,27 +489,47 @@
 
   document.addEventListener("keydown", function (e) {
     note("keydown " + e.keyCode + (e.repeat ? " repeat" : ""));
-    if (e.keyCode === 13) { enterArmed = !e.repeat; return; }
+    if ([13,37,38,39,40,10009,403,404,405,406].indexOf(e.keyCode) >= 0) e.preventDefault();
+    if (e.keyCode === 13) {
+      enterArmed = !e.repeat;
+      if (mode === "home" && tiles[focus] && enterArmed) tiles[focus].className += " pressed";
+      return;
+    }
     for (var i = 0; i < COLOR_KEYS.length; i++) {
       if (e.keyCode === COLOR_KEYS[i].code && !e.repeat) {
+        enterArmed = false;
         if (PINNED[i] && apps.some(function (a) { return a.id === PINNED[i]; })) launchId(PINNED[i]);
         return;
       }
     }
+    if (mode === "settings") {
+      if (e.keyCode === 10009) closeSettings();
+      else moveSetting(e.keyCode);
+      return;
+    }
+    var previous = focus;
     switch (e.keyCode) {
-      case 37: setFocus(focus - 1); break;            // left
-      case 39: setFocus(focus + 1); break;            // right
-      case 38: setFocus(focus - PER_ROW); break;      // up
-      case 40: setFocus(focus + PER_ROW); break;      // down
-      case 10009: tizen.application.getCurrentApplication().exit(); break; // Back
+      case 37: setFocus(focus - 1); break;
+      case 39: setFocus(focus + 1); break;
+      case 38: if (prefs.theme === "legacy") setFocus(focus - PER_ROW); break;
+      case 40:
+        if (prefs.theme === "legacy") setFocus(focus + PER_ROW);
+        if (prefs.theme === "glass" || previous === focus) openSettings();
+        break;
+      case 10009: tizen.application.getCurrentApplication().exit(); break;
     }
   });
 
   document.addEventListener("keyup", function (e) {
     if (e.keyCode !== 13) return;
     note("keyup 13" + (enterArmed ? "" : " ignored (no keydown here)"));
-    if (enterArmed) launch();
+    var armed = enterArmed;
     enterArmed = false;
+    tiles.forEach(function (tile) { tile.className = tile.className.replace(" pressed", ""); });
+    if (armed) {
+      if (mode === "settings") applySetting();
+      else launch();
+    }
   });
 
   // Launching another app terminates HomeShelf on this TV (measured), so this
@@ -346,6 +537,7 @@
   document.addEventListener("visibilitychange", function () {
     note("visible " + !document.hidden);
     enterArmed = false;
+    tiles.forEach(function (tile) { tile.className = tile.className.replace(" pressed", ""); });
     if (!document.hidden) {
       tick();
       load();
@@ -355,12 +547,215 @@
   // Preview tile clicked while HomeShelf is running (eden_resume, no reload).
   window.addEventListener("appcontrol", handleAppControl);
 
+
+  var prefs = window.homeshelfPreferences;
+  var root = document.documentElement;
+  var mode = "home", homeFocus = 0, settingRow = 0, settingCol = 0;
+  var sheet = document.getElementById("sheet");
+  var orb = document.getElementById("orb");
+  var strip = document.querySelector("#dock .strip");
+  var sheetTimer, wallTimer, preloadImage;
+  var options = [["glass", "legacy"], ["dawn", "day", "golden", "dusk", "night", "auto"], ["full", "reduced"]];
+  var optionNames = [["Glas", "Klassisch"], ["Morgen", "Tag", "Abendgold", "Dämmerung", "Nacht", "Automatisch"], ["Voll", "Reduziert"]];
+  var preferenceKeys = ["theme", "wallpaper", "effects"];
+
+  function syncGlass() {
+    if (prefs.theme !== "glass") return;
+    var scale = prefs.effects === "reduced" ? 1 : 1.025;
+    Array.prototype.forEach.call(document.querySelectorAll(".glass"), function (el) {
+      var left = 0, top = 0, parent = el;
+      while (parent) { left += parent.offsetLeft; top += parent.offsetTop; parent = parent.offsetParent; }
+      el.style.setProperty("--gx", -(left + 960 * (scale - 1)) + "px");
+      el.style.setProperty("--gy", -(top + 540 * (scale - 1)) + "px");
+    });
+  }
+
+  function setWallpaper(id, fade) {
+    var previous = root.getAttribute("data-wall");
+    if (id === previous) return;
+    var overlay = document.getElementById("wall2");
+    clearTimeout(wallTimer);
+    overlay.style.transition = "none";
+    overlay.style.backgroundImage = 'url(assets/wallpapers/wp-' + previous + '.jpg)';
+    overlay.style.transform = document.getElementById("wall").style.transform;
+    overlay.style.opacity = fade && prefs.effects === "full" ? "1" : "0";
+    root.setAttribute("data-wall", id);
+    window.homeshelfWallVars(id);
+    syncGlass();
+    if (fade && prefs.effects === "full") {
+      overlay.offsetWidth;
+      overlay.style.transition = "opacity 1200ms cubic-bezier(.65,0,.35,1)";
+      overlay.style.opacity = "0";
+      wallTimer = setTimeout(function () { overlay.style.backgroundImage = "none"; }, 1250);
+    } else overlay.style.backgroundImage = "none";
+  }
+
+  function updateAutomatic(now) {
+    if (!prefs || prefs.wallpaper !== "auto") return;
+    setWallpaper(prefs.automatic(now), true);
+    var next = prefs.automatic(new Date(now.getTime() + 60000));
+    if (next !== root.getAttribute("data-wall")) {
+      preloadImage = new Image();
+      preloadImage.src = "assets/wallpapers/wp-" + next + ".jpg";
+    }
+  }
+
+  function render() {
+    strip.innerHTML = "";
+    document.getElementById("grid").innerHTML = "";
+    if (prefs.theme === "legacy") { renderLegacy(); return; }
+    var items = apps.concat(sources.map(function (source) {
+      return {id: "source:" + source.type + source.number, name: sourceName(source), source: source};
+    }));
+    tiles = items.map(function (app, i) {
+      var tile = document.createElement("div");
+      tile.className = "tile";
+      tile.style.left = (i * 304) + "px";
+      tile.appId = app.id;
+      tile.source = app.source;
+      tile.innerHTML = '<div class="pool"></div><div class="icon"><span class="rim"></span><span class="sheen"></span></div><div class="name"></div>';
+      var icon = tile.querySelector(".icon");
+      if (app.source) {
+        var big = document.createElement("b"); big.textContent = sourceName(app.source); icon.insertBefore(big, icon.firstChild);
+      } else if (app.iconPath || ICON_OVERRIDES[app.id]) {
+        var image = document.createElement("img"); setIcon(image, app); image.alt = ""; icon.insertBefore(image, icon.firstChild);
+      }
+      var label = tile.querySelector(".name"), key = PINNED.indexOf(app.id);
+      if (key >= 0 && key < 4) {
+        var pip = document.createElement("i"); pip.className = "pip"; pip.style.background = COLOR_KEYS[key].color; label.appendChild(pip);
+      }
+      label.appendChild(document.createTextNode(app.name));
+      tile.onclick = function () { if (mode === "home") { setFocus(i); launch(); } };
+      strip.appendChild(tile);
+      return tile;
+    });
+    var n = Math.min(tiles.length, 4), width = 72 + n * 264 + Math.max(0, n - 1) * 40;
+    var left = Math.round((1920 - width - 28 - 128) / 2);
+    var dock = document.getElementById("dock");
+    dock.style.display = n ? "block" : "none";
+    dock.style.width = width + "px"; dock.style.left = left + "px";
+    orb.style.left = (n ? left + width + 28 : 896) + "px";
+    var tip = document.getElementById("tip");
+    tip.style.left = (parseInt(orb.style.left, 10) + 64 - Math.round(tip.offsetWidth / 2)) + "px";
+    var idx = tiles.map(function (tile) { return tile.appId; }).indexOf(stored());
+    setFocus(idx < 0 ? 0 : idx);
+    syncGlass();
+  }
+
+  function setFocus(i) {
+    if (prefs.theme === "legacy") { setLegacyFocus(i); return; }
+    var old = focus;
+    focus = Math.max(0, Math.min(tiles.length, i));
+    tiles.forEach(function (tile, n) {
+      tile.className = "tile" + (n === focus ? " focus" : "");
+      var sheen = tile.querySelector(".sheen");
+      if (n !== focus) sheen.className = "sheen";
+      else if (old !== focus || !sheen.className.match(/sweep/)) sheen.className = "sheen sweep";
+    });
+    orb.className = "glass" + (focus === tiles.length ? " focus" : "");
+    document.getElementById("tip").className = "glass" + (focus === tiles.length ? " visible" : "");
+    if (tiles[focus]) stored(tiles[focus].appId);
+    var scroll = Math.max(0, Math.min(Math.max(0, tiles.length - 4), focus - 3));
+    var transform = "translateX(" + (-scroll * 304) + "px)";
+    if (strip.style.transform !== transform) { strip.style.transform = transform; syncGlass(); }
+    var p = Math.max(-20, Math.min(20, (Math.min(focus, tiles.length - 1) - (tiles.length - 1) / 2) * -10));
+    document.getElementById("wall").style.transform = prefs.effects === "reduced" ? "none" : "translateX(" + p + "px) scale(1.025)";
+  }
+
+  function buildSettings() {
+    options.forEach(function (values, row) {
+      var container = sheet.querySelector('[data-row="' + row + '"]');
+      values.forEach(function (value, col) {
+        var button = document.createElement("button");
+        button.type = "button"; button.tabIndex = -1;
+        button.className = row === 1 ? "thumb" : "segment";
+        button.setAttribute("data-value", value);
+        if (row === 1) {
+          button.innerHTML = '<span class="thumb-face"><img alt=""><span class="rim"></span><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12l4 4L19 6"/></svg></span></span><span class="thumb-name"></span>';
+          button.querySelector(".thumb-name").textContent = optionNames[row][col];
+        } else button.textContent = optionNames[row][col];
+        button.onclick = function () { settingRow = row; settingCol = col; applySetting(); };
+        container.appendChild(button);
+      });
+    });
+  }
+
+  function refreshSettings() {
+    options.forEach(function (values, row) {
+      var disabled = prefs.theme === "legacy" && row > 0;
+      sheet.querySelectorAll(".setting-row")[row].className = "setting-row " + ["theme-row", "wall-row", "fx-row"][row] + (disabled ? " disabled" : "");
+      var buttons = sheet.querySelector('[data-row="' + row + '"]').children;
+      values.forEach(function (value, col) {
+        var selected = value === prefs[preferenceKeys[row]];
+        buttons[col].className = (row === 1 ? "thumb" : "segment") + (selected ? " selected" : "") + (row === settingRow && col === settingCol ? " focus" : "");
+        buttons[col].disabled = disabled;
+        buttons[col].setAttribute("aria-pressed", selected ? "true" : "false");
+      });
+    });
+    if (mode === "settings") sheet.querySelector(".focus").focus();
+  }
+
+  function openSettings() {
+    if (mode === "settings") return;
+    homeFocus = focus; mode = "settings"; enterArmed = false;
+    clearTimeout(sheetTimer);
+    settingRow = 0; settingCol = options[0].indexOf(prefs.theme);
+    Array.prototype.forEach.call(sheet.querySelectorAll(".thumb img"), function (image, i) {
+      if (!image.getAttribute("src")) image.src = "assets/wallpapers/wp-" + options[1][i] + "-thumb.jpg";
+    });
+    document.body.className = "settings";
+    sheet.style.display = "block"; sheet.setAttribute("aria-hidden", "false");
+    document.getElementById("veil").style.display = prefs.theme === "legacy" ? "block" : "none";
+    refreshSettings(); syncGlass(); sheet.offsetWidth; sheet.className = "glass open";
+  }
+
+  function closeSettings() {
+    mode = "home"; enterArmed = false;
+    sheet.className = "glass"; sheet.setAttribute("aria-hidden", "true");
+    document.body.className = "";
+    document.getElementById("veil").style.display = "none";
+    sheet.querySelector(".focus").blur();
+    setFocus(homeFocus);
+    sheetTimer = setTimeout(function () { sheet.style.display = "none"; }, prefs.effects === "reduced" ? 120 : 200);
+  }
+
+  function moveSetting(code) {
+    if (code === 37 || code === 39) settingCol = Math.max(0, Math.min(options[settingRow].length - 1, settingCol + (code === 37 ? -1 : 1)));
+    if (code === 38 || code === 40) {
+      settingRow = prefs.theme === "legacy" ? 0 : Math.max(0, Math.min(2, settingRow + (code === 38 ? -1 : 1)));
+      settingCol = options[settingRow].indexOf(prefs[preferenceKeys[settingRow]]);
+    }
+    refreshSettings();
+  }
+
+  function applySetting() {
+    if (prefs.theme === "legacy" && settingRow > 0) return;
+    var key = preferenceKeys[settingRow];
+    prefs[key] = options[settingRow][settingCol];
+    try { localStorage.setItem("homeshelf." + key, prefs[key]); } catch (e) {}
+    root.setAttribute("data-theme", prefs.theme); root.setAttribute("data-fx", prefs.effects);
+    document.getElementById("legacy-css").sheet.disabled = prefs.theme === "glass";
+    setWallpaper(prefs.wallpaper === "auto" ? prefs.automatic(new Date()) : prefs.wallpaper, false);
+    if (key === "theme") {
+      render(); setupColorKeys();
+      document.getElementById("veil").style.display = prefs.theme === "legacy" ? "block" : "none";
+      if (SHOW_INPUTS && prefs.theme === "legacy") showLive();
+      else if (SHOW_INPUTS) { try { tizen.tvwindow.hide(function () {}, function () {}); } catch (e) {} }
+    } else setFocus(focus);
+    refreshSettings(); syncGlass();
+  }
+
+  document.getElementById("msg").className = "glass";
+  orb.onclick = openSettings;
+  buildSettings();
+
   tick();
   setInterval(tick, 10000);
   load();
+  syncGlass();
   if (typeof tizen !== "undefined") {
     if (SHOW_INPUTS) {
-      showLive();
+      if (prefs.theme === "legacy") showLive();
       loadSources();
     }
     handleAppControl();

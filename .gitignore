@@ -32,6 +32,12 @@ __pycache__/
 # TV pairing token written by tools/tv_control.py (private)
 tools/tv-token.txt
 
+# Optional local tile art (third-party logos are not redistributed)
+app/assets/apps/
+
+# Generator masters (large; prompts are in docs/ASSETS.md)
+design-src/
+
 # Tizen packaging output: signed, device-bound, never committed
 *.wgt
 .manifest.tmp

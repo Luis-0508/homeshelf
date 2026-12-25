@@ -39,7 +39,7 @@ implemented" and that the installer does not alter Home or startup settings.
 | Write `db/appfw/home_appid` and related vconf keys | **incompatible** through the available channels (no shell, no vconf in the web API) |
 | Register Home as a key / take over the main operation via public APIs | **incompatible** (measured: Home is not registrable; no documented API) |
 | Own .NET or native app with vconf write access | conceivable, untested, no evidence; write access to `db/appfw/*` is not documented for third-party apps |
-| *Autorun Last App* setting | conceivable, untested; the launcher is terminated whenever it starts an app, so the "last app" is usually the streaming app |
+| *Autorun Last App* setting | tested 2026-12-10: HomeShelf did not start after power off/on; besides, the launcher is terminated whenever it starts an app, so the "last app" is usually the streaming app |
 | *Autorun Smart Hub* off | compatible, but does not replace Home |
 
 ## Next steps
@@ -47,8 +47,8 @@ implemented" and that the installer does not alter Home or startup settings.
 1. Read the Samsung software version on the TV (Settings › Support › About
    This TV) for the record; it does not change the classification, because
    the block is the SDB channel.
-2. Test the only documented approximation: enable *Autorun Last App*, open the
-   launcher, power-cycle (standby and mains). Record the result.
+2. Done 2026-12-10: *Autorun Last App*, the only documented approximation, did
+   not start HomeShelf after a power cycle.
 3. Do not pursue the CleanFrame helper, vconf writes or root projects: they
    need an undocumented execution path or a vulnerability.
 4. Re-evaluate only if the facts change: a firmware that opens the SDB channel,
