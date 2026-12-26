@@ -27,7 +27,6 @@ Locations:
 | `assets/fonts/inter-display-light-digits.woff2` | – | woff2 | Inter 4.1 (OFL), subset | <= 8 KB |
 | `assets/fonts/inter-medium-latin.woff2` | – | woff2 | Inter 4.1 (OFL), subset | <= 40 KB |
 | `assets/fonts/OFL.txt` | – | text | Inter licence | – |
-| `assets/brand/openluis-mark-80.png` | 80x80 | PNG | resize of the OpenLuis mark | <= 10 KB |
 
 Total new payload: about 1.9 MB typical, 2.4 MB worst case; the `.wgt` stays
 under 2.6 MB.

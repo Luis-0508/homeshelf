@@ -2,8 +2,7 @@
 
   design-src/wallpapers/wp-<id>-master.png  (1536x1024)  ->
   app/assets/wallpapers/wp-<id>.jpg, wp-<id>-blur.jpg, wp-<id>-thumb.jpg,
-  wp-auto-thumb.jpg, plus app/icon.png from design-src/icon/icon-master.png
-  and app/assets/brand/openluis-mark-80.png.
+  wp-auto-thumb.jpg, plus app/icon.png from design-src/icon/icon-master.png.
 
 Usage: .venv/Scripts/python -I tools/make_wallpapers.py
 Needs Pillow and numpy (only in the repo .venv). See ASSETS.md section 4.
@@ -108,19 +107,9 @@ def build_icon():
     print("icon.png %d KB" % (os.path.getsize(path) // 1024))
 
 
-def build_brand():
-    src = os.path.join(os.path.expanduser("~"), ".claude", "assets", "openluis", "openluis-mark-256.png")
-    dst_dir = os.path.join(ROOT, "app", "assets", "brand")
-    os.makedirs(dst_dir, exist_ok=True)
-    dst = os.path.join(dst_dir, "openluis-mark-80.png")
-    Image.open(src).convert("RGBA").resize((80, 80), Image.LANCZOS).save(dst, optimize=True)
-    print("openluis-mark-80.png %d KB" % (os.path.getsize(dst) // 1024))
-
-
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     results = [build_wallpaper(w) for w in IDS]
     build_auto_thumb()
     build_icon()
-    build_brand()
     sys.exit(0 if all(results) else 2)

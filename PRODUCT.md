@@ -55,13 +55,10 @@ start instantly and remember its own state.
 - Requested by the owner: theme switcher, legacy kept, new default in the
   Apple visionOS / iOS 26 "Liquid Glass" feel, generated wallpapers, wallpaper
   setting.
-- OpenLuis attribution ("Ein Projekt von OpenLuis" with the OpenLuis mark) in
-  the info area, per the owner's standing rule *(inferred to apply here)*.
 
 ## Evidence on Hand
 - Pinned app IDs and measured behaviour: `app/index.html`, `docs/PLATFORM.md`.
 - Launcher icon: `app/icon.png` (512x423, generated).
-- OpenLuis mark: `app/assets/brand/openluis-mark-80.png`.
 - No real photography exists; wallpapers are generated and must not imitate a
   recognisable real place or Apple's own environments.
 
