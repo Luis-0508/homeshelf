@@ -20,7 +20,7 @@ them.
 |---|---|---|
 | `app/config.xml` | app ID `HmShlf0001.HomeShelf`, privileges, `eden_resume` app control | Tizen web runtime |
 | `app/index.html` | layout (1920×1080, ES5, plain CSS) and all behaviour | `tizen.application`, `tizen.tvinputdevice`, `tizen.tvwindow`, `tizen.systeminfo`, `localStorage` |
-| `app/assets/` | wallpapers with pre-blurred twins and thumbnails, Inter subsets, OpenLuis mark, notices | loaded by `app/index.html` only |
+| `app/assets/` | wallpapers with pre-blurred twins and thumbnails, Inter subsets, notices | loaded by `app/index.html` only |
 | `tools/test_homeshelf.py` | offline regression suite | headless Edge over the DevTools protocol |
 | `tools/tv_inspect.py` | DevTools `Runtime.evaluate` and console capture | inspector port from `sdb shell 0 debug` |
 | `tools/tv_control.py` | remote keys, app list/status/launch | Samsung WebSocket API (8002) and REST (8001) via `samsungtvws` |

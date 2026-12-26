@@ -343,8 +343,7 @@ rows, each a 28 px 80 % label above its control, 48 px between rows:
    top-right corner. Focused: `translateY(-8px) scale(1.10)`, rim, pool.
 3. **Effekte**: segmented [Voll | Reduziert]; helper: "Reduziert schaltet
    Parallaxe und Lichtreflexe ab."
-Footer (not focusable): OpenLuis mark 40 px + "HomeShelf 0.3.0 · Ein Projekt
-von OpenLuis" 26 px 70 %. Rows 2 and 3 are disabled (45 % opacity, skipped by
+Footer (not focusable): "HomeShelf 0.3.0" 26 px 70 %. Rows 2 and 3 are disabled (45 % opacity, skipped by
 Up/Down) while the theme is Klassisch.
 
 **Segmented control**: track pill 72 px high, `rgba(255,255,255,.10)` with rim;

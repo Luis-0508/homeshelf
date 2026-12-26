@@ -137,7 +137,5 @@ Please do not report security-sensitive issues publicly. See [SECURITY.md](SECUR
 Bundled third-party material (Inter fonts, a Lucide-derived icon) is listed in
 [app/assets/third-party-notices.txt](app/assets/third-party-notices.txt).
 
-Ein Projekt von OpenLuis.
-
 Samsung, Tizen and the app names shown in HomeShelf are trademarks of their
 respective owners. This project is not affiliated with Samsung.
